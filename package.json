@@ -1,0 +1,59 @@
+{
+  "name": "agent-budget-guard",
+  "version": "0.1.0",
+  "description": "Budget-aware degradation for autonomous AI agents — map a spend balance to survival tiers, enforce per-call, hourly and daily LLM inference budgets, and automatically downgrade the model when funds run low.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test",
+    "prepare": "tsc"
+  },
+  "keywords": [
+    "llm",
+    "ai-agents",
+    "budget",
+    "cost-control",
+    "inference-cost",
+    "rate-limiting",
+    "model-selection",
+    "autonomous-agents",
+    "token-budget",
+    "degradation",
+    "openai",
+    "anthropic",
+    "typescript",
+    "finops",
+    "llmops"
+  ],
+  "author": "Prince Upadhyay <prince.upadhyay@boasafraag.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Princeu3/agent-budget-guard.git"
+  },
+  "homepage": "https://princeu3.github.io/agent-budget-guard/",
+  "bugs": {
+    "url": "https://github.com/Princeu3/agent-budget-guard/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0"
+  }
+}

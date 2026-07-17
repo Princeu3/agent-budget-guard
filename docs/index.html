@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent-budget-guard — budget-aware degradation for autonomous AI agents</title>
+  <meta name="description" content="Budget-aware degradation for autonomous AI agents. Map a spend balance to survival tiers, enforce per-call, hourly and daily LLM inference budgets, and automatically downgrade the model when funds run low. Zero-dependency TypeScript library for LLM cost control, FinOps and LLMOps." />
+  <meta name="keywords" content="llm, ai-agents, budget, cost-control, inference-cost, rate-limiting, model-selection, autonomous-agents, token-budget, degradation, openai, anthropic, typescript, finops, llmops" />
+  <meta name="author" content="Prince Upadhyay" />
+  <link rel="canonical" href="https://princeu3.github.io/agent-budget-guard/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="agent-budget-guard — budget-aware degradation for autonomous AI agents" />
+  <meta property="og:description" content="Map a spend balance to survival tiers, enforce per-call, hourly and daily LLM inference budgets, and automatically downgrade the model when funds run low. Zero-dependency TypeScript." />
+  <meta property="og:url" content="https://princeu3.github.io/agent-budget-guard/" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root {
+      --bg: #0d1117; --panel: #161b22; --border: #30363d;
+      --fg: #e6edf3; --muted: #9198a1; --accent: #58a6ff; --green: #3fb950;
+      --code-bg: #0b0f14;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff; --panel: #f6f8fa; --border: #d0d7de;
+        --fg: #1f2328; --muted: #59636e; --accent: #0969da; --green: #1a7f37;
+        --code-bg: #f6f8fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 { font-size: 2.5rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
+    .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 auto; max-width: 640px; }
+    .badges { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+    .badge {
+      font-size: .8rem; padding: .25rem .6rem; border: 1px solid var(--border);
+      border-radius: 999px; color: var(--muted); background: var(--panel);
+    }
+    .badge.green { color: var(--green); border-color: var(--green); }
+    h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p, li { color: var(--fg); }
+    .cta { display: flex; gap: .75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: .6rem 1.2rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--fg); font-weight: 600;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.1rem; overflow-x: auto; font-size: .88rem;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    p code, li code { background: var(--panel); padding: .1rem .35rem; border-radius: 5px; font-size: .85em; }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin: 1rem 0; }
+    .tier { border: 1px solid var(--border); border-radius: 10px; padding: .8rem; background: var(--panel); text-align: center; }
+    .tier b { display: block; font-size: 1rem; }
+    .tier span { color: var(--muted); font-size: .8rem; }
+    .feat { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .feat { grid-template-columns: repeat(3, 1fr); } }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; background: var(--panel); }
+    .card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>agent-budget-guard</h1>
+      <p class="tagline">Budget-aware degradation for autonomous AI agents — map a spend balance to survival tiers, enforce per-call, hourly and daily LLM inference budgets, and automatically downgrade the model when funds run low.</p>
+      <div class="badges">
+        <span class="badge green">0 runtime dependencies</span>
+        <span class="badge">TypeScript · strict</span>
+        <span class="badge">MIT</span>
+        <span class="badge">Node &gt;= 20</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Princeu3/agent-budget-guard">View on GitHub</a>
+        <a class="btn" href="https://github.com/Princeu3/agent-budget-guard#quick-start">Quick start</a>
+      </div>
+    </header>
+
+    <section class="feat">
+      <div class="card">
+        <h3>Survival tiers</h3>
+        <p>Turn a cents balance into a tier with configurable thresholds. Zero credits stays alive; only debt is dead.</p>
+      </div>
+      <div class="card">
+        <h3>Budget enforcement</h3>
+        <p>Deny inference calls before they spend — per-call ceiling, hourly, daily and session budgets, any cost store.</p>
+      </div>
+      <div class="card">
+        <h3>Auto model downgrade</h3>
+        <p>Fall back to a cheaper model as funds run low instead of stopping the agent dead.</p>
+      </div>
+    </section>
+
+    <h2>Survival tiers</h2>
+    <p>A balance in cents maps to one of five tiers, in descending order:</p>
+    <div class="tiers">
+      <div class="tier"><b>high</b><span>&gt; $5.00</span></div>
+      <div class="tier"><b>normal</b><span>&gt; $0.50</span></div>
+      <div class="tier"><b>low_compute</b><span>$0.10 – $0.50</span></div>
+      <div class="tier"><b>critical</b><span>$0.00 – $0.10</span></div>
+      <div class="tier"><b>dead</b><span>&lt; $0.00</span></div>
+    </div>
+    <p>Thresholds are defaults you can override, and the cheap-model name used below the healthy tiers is a config option (defaulting to <code>gpt-5-mini</code>).</p>
+
+    <h2>Install</h2>
+    <pre><code>npm i github:Princeu3/agent-budget-guard</code></pre>
+    <p>npm-registry release coming soon.</p>
+
+    <h2>Quick start</h2>
+    <pre><code>import {
+  getSurvivalTier,
+  getModelForTier,
+  TierManager,
+  InferenceBudgetTracker,
+  DEFAULT_MODEL_STRATEGY_CONFIG,
+} from "agent-budget-guard";
+
+getSurvivalTier(650); // "high"
+getSurvivalTier(0);   // "critical" (broke but alive)
+getSurvivalTier(-5);  // "dead"
+
+const budget = new InferenceBudgetTracker({
+  ...DEFAULT_MODEL_STRATEGY_CONFIG,
+  perCallCeilingCents: 50,
+  hourlyBudgetCents: 500,
+});
+budget.checkBudget(40); // { allowed: true }</code></pre>
+
+    <h2>Attribution</h2>
+    <p>Extracted, refactored and decoupled by <a href="https://github.com/Princeu3">Prince Upadhyay</a> from the MIT-licensed <a href="https://github.com/Conway-Research/automaton">Conway-Research/automaton</a> project.</p>
+
+    <footer>
+      <p>MIT © Prince Upadhyay · <a href="https://github.com/Princeu3/agent-budget-guard">github.com/Princeu3/agent-budget-guard</a></p>
+    </footer>
+  </div>
+</body>
+</html>
